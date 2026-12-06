@@ -1,6 +1,7 @@
 import os
 import sys
 import streamlit as st
+import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -201,6 +202,20 @@ if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
+
+    components.html("""
+        <script>
+            const main = window.parent.document.querySelector('section.main');
+            if (main) {
+                main.scrollTo({ top: main.scrollHeight, behavior: 'smooth' });
+                const observer = new MutationObserver(() => {
+                    main.scrollTo({ top: main.scrollHeight, behavior: 'smooth' });
+                });
+                observer.observe(main, { childList: true, subtree: true, characterData: true });
+                setTimeout(() => observer.disconnect(), 15000);
+            }
+        </script>
+    """, height=0)
 
     with st.chat_message("assistant"):
         try:
